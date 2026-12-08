@@ -2,6 +2,11 @@
 
 A modern, responsive personal portfolio built with React and Vite.
 
+## Live site
+
+The site is deployed to GitHub Pages at https://atenydior44-tech.github.io/atenydior/.
+Pushes to `main` automatically build and deploy the latest version.
+
 ## Features
 
 - Premium dark visual design
