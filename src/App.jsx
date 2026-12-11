@@ -274,7 +274,7 @@ function App() {
         <footer>
           <a className="brand" href="#top">AD<span>.</span></a>
           <p>© 2026 Ateny Dior</p>
-          <div><a href="https://github.com/atenydior44-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+          <div><a href="https://github.com/atenydior" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
         </footer>
       </section>
     </main>

@@ -4,7 +4,7 @@ A modern, responsive personal portfolio built with React and Vite.
 
 ## Live site
 
-The site is deployed to GitHub Pages at https://atenydior44-tech.github.io/atenydior/.
+The site is deployed to GitHub Pages at https://atenydior.github.io/atenydior/.
 Pushes to `main` automatically build and deploy the latest version.
 
 ## Features
@@ -36,4 +36,4 @@ The site reads published posts and projects from Sanity. The Sanity project uses
 - Deploy the editor with `npm run cms:deploy` after signing in to Sanity.
 - Website content is read-only from the browser; no Sanity write token is included in the public site.
 
-The editor schema is in `studio/schemaTypes`. If Sanity asks for CORS access, allow `https://atenydior44-tech.github.io` without credentials.
+The editor schema is in `studio/schemaTypes`. If Sanity asks for CORS access, allow `https://atenydior.github.io` without credentials.
