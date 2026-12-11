@@ -49,7 +49,7 @@ const projects = [
   },
 ]
 
-const skills = ['JavaScript', 'React', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'Docker']
+const skills = ['JavaScript', 'React', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'Cybersecurity']
 
 function safeHttpUrl(value) {
   try {
@@ -135,15 +135,15 @@ function App() {
         <div className="hero-content">
           <p className="eyebrow"><span /> Available for new opportunities</p>
           <h1>I build digital<br /><em>experiences</em> that matter.</h1>
-          <p className="hero-copy">Software developer focused on crafting thoughtful, high-performance products for the web.</p>
+          <p className="hero-copy">Software developer and cybersecurity specialist focused on secure, reliable, and high-performance digital products.</p>
           <div className="hero-actions">
             <a className="primary-button" href="#projects">Explore my work <span>↓</span></a>
             <a className="text-button" href="#contact">Get in touch <b>↗</b></a>
           </div>
         </div>
         <div className="hero-meta">
-          <p>Based in<br /><strong>San Francisco, CA</strong></p>
-          <p>Specializing in<br /><strong>Full-stack development</strong></p>
+          <p>Based in<br /><strong>Aweil, South Sudan</strong></p>
+          <p>Specializing in<br /><strong>Software &amp; Cybersecurity</strong></p>
         </div>
       </section>
 
@@ -152,8 +152,8 @@ function App() {
         <div className="about-grid">
           <h2>Turning complex problems into simple, <em>human</em> solutions.</h2>
           <div className="about-copy">
-            <p>I’m Ateny, a software developer who loves the space where clean design and robust engineering meet.</p>
-            <p>With 5+ years of experience, I build scalable applications that feel fast, accessible, and genuinely useful.</p>
+            <p>I’m Ateny, a software developer and cybersecurity specialist focused on building applications that are secure by design.</p>
+            <p>With 2+ years of experience, I create reliable, accessible software while identifying vulnerabilities and protecting data.</p>
             <a href="#contact">More about me <span>↗</span></a>
           </div>
         </div>
@@ -262,9 +262,7 @@ function App() {
         <div className="experience-grid">
           <h2>Where I’ve been.</h2>
           <div className="timeline">
-            <div className="timeline-item"><span>2023 — Present</span><div><h3>Senior Software Engineer</h3><p>Arc Studio</p></div></div>
-            <div className="timeline-item"><span>2021 — 2023</span><div><h3>Frontend Developer</h3><p>Northline Digital</p></div></div>
-            <div className="timeline-item"><span>2019 — 2021</span><div><h3>Junior Developer</h3><p>Freelance</p></div></div>
+            <div className="timeline-item"><span>2+ Years</span><div><h3>Software Developer &amp; Cybersecurity Specialist</h3><p>Independent / Freelance</p></div></div>
           </div>
         </div>
       </section>
@@ -272,11 +270,11 @@ function App() {
       <section className="contact section" id="contact">
         <p className="eyebrow"><span /> Available for new opportunities</p>
         <h2>Have a project in mind?<br /><em>Let’s make it happen.</em></h2>
-        <a className="email-link" href="mailto:hello@atenydior.dev">hello@atenydior.dev <b>↗</b></a>
+        <a className="email-link" href="mailto:atenydior44@gmail.com">atenydior44@gmail.com <b>↗</b></a>
         <footer>
           <a className="brand" href="#top">AD<span>.</span></a>
           <p>© 2026 Ateny Dior</p>
-          <div><a href="#top">LinkedIn ↗</a><a href="#top">GitHub ↗</a></div>
+          <div><a href="https://github.com/atenydior44-tech" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
         </footer>
       </section>
     </main>
