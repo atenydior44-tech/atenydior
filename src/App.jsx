@@ -1,4 +1,32 @@
 import { useEffect, useState } from 'react'
+import { PortableText } from '@portabletext/react'
+import { createClient } from '@sanity/client'
+
+const sanityClient = createClient({
+  projectId: '9xqh9inc',
+  dataset: 'production',
+  apiVersion: '2025-01-01',
+  useCdn: true,
+})
+
+const contentQueries = {
+  projects: `*[_type == "project" && published == true] | order(order asc, _createdAt desc) {
+    _id,
+    title,
+    description,
+    "tags": coalesce(technologies, []),
+    projectUrl,
+    "imageUrl": image.asset->url
+  }`,
+  updates: `*[_type == "post" && published == true && defined(publishedAt) && publishedAt <= now()] | order(publishedAt desc)[0...8] {
+    _id,
+    title,
+    excerpt,
+    publishedAt,
+    "imageUrl": coverImage.asset->url,
+    body
+  }`,
+}
 
 const projects = [
   {
@@ -23,9 +51,30 @@ const projects = [
 
 const skills = ['JavaScript', 'React', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Git', 'Docker']
 
+function safeHttpUrl(value) {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+const portableTextComponents = {
+  marks: {
+    link: ({ children, value }) => {
+      const href = safeHttpUrl(value?.href)
+      return href ? <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> : <>{children}</>
+    },
+  },
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [cmsProjects, setCmsProjects] = useState([])
+  const [updates, setUpdates] = useState([])
+  const [cmsStatus, setCmsStatus] = useState('loading')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -33,7 +82,37 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    let cancelled = false
+
+    Promise.all([
+      sanityClient.fetch(contentQueries.projects),
+      sanityClient.fetch(contentQueries.updates),
+    ])
+      .then(([nextProjects, nextUpdates]) => {
+        if (cancelled) return
+        setCmsProjects(nextProjects)
+        setUpdates(nextUpdates)
+        setCmsStatus('ready')
+      })
+      .catch((error) => {
+        if (cancelled) return
+        console.error('Unable to load portfolio content from Sanity.', error)
+        setCmsStatus('error')
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   const closeMenu = () => setMenuOpen(false)
+  const visibleProjects = cmsProjects.length > 0
+    ? cmsProjects.map((project, index) => ({
+      ...project,
+      number: String(index + 1).padStart(2, '0'),
+    }))
+    : projects
 
   return (
     <main>
@@ -45,6 +124,7 @@ function App() {
         <div className={menuOpen ? 'nav-links open' : 'nav-links'}>
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#skills" onClick={closeMenu}>Skills</a>
+          <a href="#updates" onClick={closeMenu}>Updates</a>
           <a href="#projects" onClick={closeMenu}>Work</a>
           <a href="#contact" className="nav-contact" onClick={closeMenu}>Let's talk <b>↗</b></a>
         </div>
@@ -79,6 +159,50 @@ function App() {
         </div>
       </section>
 
+      <section className="updates section" id="updates">
+        <div className="section-heading">
+          <div className="section-label">Latest updates</div>
+          <h2>Notes from the journey.</h2>
+        </div>
+        {cmsStatus === 'loading' && <p className="cms-message">Loading updates…</p>}
+        {cmsStatus === 'error' && (
+          <p className="cms-message" role="alert">
+            Updates could not be loaded right now. Please try again later.
+          </p>
+        )}
+        {cmsStatus === 'ready' && updates.length === 0 && (
+          <p className="cms-message">No updates have been published yet.</p>
+        )}
+        {updates.length > 0 && (
+          <div className="updates-list">
+            {updates.map((update) => (
+              <article className="update-card" key={update._id}>
+                {update.imageUrl && (
+                  <img className="update-cover" src={update.imageUrl} alt="" loading="lazy" />
+                )}
+                <time dateTime={update.publishedAt}>
+                  {new Intl.DateTimeFormat(undefined, {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  }).format(new Date(update.publishedAt))}
+                </time>
+                <h3>{update.title}</h3>
+                <p>{update.excerpt}</p>
+                {Array.isArray(update.body) && update.body.length > 0 && (
+                  <details className="update-details">
+                    <summary>Read update</summary>
+                    <div className="update-body">
+                      <PortableText value={update.body} components={portableTextComponents} />
+                    </div>
+                  </details>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
       <section className="skills section" id="skills">
         <div className="section-label"><span>02</span> Expertise</div>
         <div className="skills-grid">
@@ -97,20 +221,36 @@ function App() {
           <h2>Built with purpose.</h2>
         </div>
         <div className="project-list">
-          {projects.map((project) => (
+          {cmsStatus === 'error' && (
+            <p className="cms-message" role="alert">
+              Live projects could not be loaded. Showing the saved portfolio projects instead.
+            </p>
+          )}
+          {visibleProjects.map((project) => (
             <article className="project-card" key={project.number}>
               <div className="project-preview">
                 <span className="project-number">{project.number}</span>
-                <div className="preview-window">
-                  <div className="window-bar"><i /><i /><i /></div>
-                  <div className="preview-art"><div /><div /><div /></div>
-                </div>
+                {project.imageUrl ? (
+                  <img className="project-image" src={project.imageUrl} alt="" loading="lazy" />
+                ) : (
+                  <div className="preview-window">
+                    <div className="window-bar"><i /><i /><i /></div>
+                    <div className="preview-art"><div /><div /><div /></div>
+                  </div>
+                )}
               </div>
               <div className="project-info">
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-                <a href="#contact" aria-label={`View ${project.title}`}>View project <b>↗</b></a>
+                <a
+                  href={safeHttpUrl(project.projectUrl) || '#contact'}
+                  target={safeHttpUrl(project.projectUrl) ? '_blank' : undefined}
+                  rel={safeHttpUrl(project.projectUrl) ? 'noopener noreferrer' : undefined}
+                  aria-label={safeHttpUrl(project.projectUrl) ? `View ${project.title}` : `Ask about ${project.title}`}
+                >
+                  {safeHttpUrl(project.projectUrl) ? 'View project' : 'Ask about this project'} <b>↗</b>
+                </a>
               </div>
             </article>
           ))}

@@ -6,9 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cms:dev": "npm --prefix studio run dev",
+    "cms:deploy": "npm --prefix studio run deploy"
   },
   "dependencies": {
+    "@portabletext/react": "latest",
+    "@sanity/client": "latest",
     "@vitejs/plugin-react": "latest",
     "vite": "latest",
     "react": "latest",
